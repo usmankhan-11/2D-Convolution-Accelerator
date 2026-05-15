@@ -1,0 +1,28 @@
+parallel-convolution-accelerator/
+|
+|-- README.md
+|-- DESIGN_HIERARCHY.md
+|-- SYNTHESIS_SUMMARY.md
+|
+|-- rtl/
+|   |-- conv.sv
+|   |-- input_mems.sv
+|   |-- mac_pipe.sv
+|   |-- fifo_out.sv
+|   |-- memory.sv
+|   `-- memory_dual_port.sv
+|
+|-- synth/
+|   |-- runsynth.tcl
+|   |-- setupdc.tcl
+|   |-- Status.txt
+|   |-- 1.1_P_12.9.8.5.txt
+|   |-- 1.1ns_P_18.9.8.5.txt
+|   |-- 1.2ns_P_18.9.8.5.txt
+|   `-- 1.5_P_24.16.17.9.txt
+|
+`-- sim/
+    `-- tb_conv.sv        optional, add testbench here if available
+
+Recommended GitHub note:
+- Keep memory.sv and memory_dual_port.sv private or replace them before making the repository public, because those files contain a redistribution notice.

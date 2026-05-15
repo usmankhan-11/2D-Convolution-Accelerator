@@ -1,0 +1,18 @@
+Part 5 is complete and working.It was simulated for 3 different parameters for a range of probabilities.
+There were no errors.
+
+Files:
+Conv.sv
+input_mems.sv
+mac_pipe.sv
+fifo_out.sv
+memory.sv
+memory_dual_port.sv
+
+
+Synthesis files are included for max clock frequency.
+clk_Parameter
+1.1ns_P_12.9.8.5
+1.1ns_P_18.9.8.5	  slack (VIOLATED: increase significant digits)            0.00
+1.2ns_P_18.9.8.5
+1.5ns_P_24.16.17.9
