@@ -1,0 +1,66 @@
+Parameterized 2D Convolution Accelerator - Project Structure
+===========================================================
+
+Top module:
+  Conv
+
+Top-level source:
+  conv.sv
+
+Source files:
+  conv.sv              - Top-level convolution accelerator
+  input_mems.sv        - Input/kernel/bias loading and memory interface
+  mac_pipe.sv          - Pipelined multiply-accumulate datapath
+  fifo_out.sv          - Output FIFO with valid/ready interface
+  memory.sv            - Single-port memory for X and W storage
+  memory_dual_port.sv  - Dual-port memory for output FIFO storage
+
+Module hierarchy:
+
+  Conv                                  [conv.sv]
+  |
+  |-- memory : input_mems               [input_mems.sv]
+  |   |
+  |   |-- w_mem : memory                [memory.sv]
+  |   |       Purpose: stores kernel weights
+  |   |
+  |   |-- x_mem : memory                [memory.sv]
+  |           Purpose: stores input matrix values
+  |
+  |-- mac : mac_pipe                    [mac_pipe.sv]
+  |       Purpose: pipelined multiply-accumulate datapath
+  |
+  |-- fifo : fifo_out                   [fifo_out.sv]
+      |
+      |-- mem : memory_dual_port        [memory_dual_port.sv]
+              Purpose: stores completed output values
+
+Compile order:
+
+  vlog memory.sv
+  vlog memory_dual_port.sv
+  vlog input_mems.sv
+  vlog mac_pipe.sv
+  vlog fifo_out.sv
+  vlog conv.sv
+
+With testbench:
+
+  vlog tb_conv.sv
+  vsim tb_conv
+  run -all
+
+Dataflow:
+
+  INPUT_TDATA / INPUT_TVALID / INPUT_TUSER
+       -> input_mems
+       -> X memory, W memory, bias register
+       -> Conv FSM and address generation
+       -> mac_pipe
+       -> fifo_out
+       -> OUTPUT_TDATA / OUTPUT_TVALID / OUTPUT_TREADY
+
+Public GitHub warning:
+
+  memory.sv and memory_dual_port.sv contain course-provided comments saying that the code may not be redistributed.
+  Keep the repository private or replace those two modules with your own memory implementations before publishing publicly.

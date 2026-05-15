@@ -1,0 +1,734 @@
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+              Version U-2022.12-SP7-2 for linux64 - Jan 30, 2024 
+
+                    Copyright (c) 1988 - 2024 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+Current time:       Sat Dec  6 00:58:11 2025
+Hostname:           lab02.ece.stonybrook.edu
+CPU Model:          11th Gen Intel(R) Core(TM) i7-11700 @ 2.50GHz
+CPU Details:        Cores = 16 : Sockets = 1 : Cache Size = 16384 KB : Freq = 2.50 GHz
+OS:                 Linux 4.18.0-553.34.1.el8_10.x86_64
+RAM:                 30 GB (Free  24 GB)
+Swap:                15 GB (Free  15 GB)
+Work Filesystem:    /home/home5 mounted to files:/export/home5
+Tmp Filesystem:     / mounted to /dev/mapper/rhel-root
+Work Disk:          3598 GB (Free 354 GB)
+Tmp Disk:           786 GB (Free 117 GB)
+
+CPU Load: 2%, Ram Free: 24 GB, Swap Free: 15 GB, Work Disk Free: 354 GB, Tmp Disk Free: 117 GB
+##############################################
+# Setup: fill out the following parameters: name of clock signal, clock period (ns),
+# reset signal name (if used), name of top-level module, name of source file
+set CLK_NAME "clk";
+clk
+set CLK_PERIOD 1.1;
+1.1
+set RST_NAME "reset";
+reset
+set TOP_MOD_NAME "Conv";
+Conv
+set SRC_FILE [list "conv.sv" "input_mems.sv" "fifo_out.sv" "mac_pipe.sv" "memory.sv" "memory_dual_port.sv"];
+conv.sv input_mems.sv fifo_out.sv mac_pipe.sv memory.sv memory_dual_port.sv
+# If you have multiple source files, change the line above to list them all like this:
+# set SRC_FILE [list "file1.sv" "file2.sv"];
+###############################################
+# setup
+source setupdc.tcl
+NangateOpenCellLibrary_typical.db dw_foundation.sldb
+file mkdir work_synth
+date
+Sat Dec  6 00:58:11 2025
+pid
+672423
+pwd
+/home/home5/uyousaf/ese507work/part4
+getenv USER
+uyousaf
+getenv HOSTNAME
+lab02.ece.stonybrook.edu
+# optimize FSMs
+set fsm_auto_inferring "true"; 
+true
+set fsm_enable_state_minimization "true";
+true
+define_design_lib WORK -path work_synth
+1
+analyze $SRC_FILE -format sverilog
+Running PRESTO HDLC
+Compiling source file ./conv.sv
+Compiling source file ./input_mems.sv
+Compiling source file ./fifo_out.sv
+Compiling source file ./mac_pipe.sv
+Compiling source file ./memory.sv
+Compiling source file ./memory_dual_port.sv
+Presto compilation completed successfully.
+Loading db file '/home/home4/pmilder/ese507/synthesis/lib/NangateOpenCellLibrary_typical.db'
+Loading db file '/usr/local/synopsys/syn/U-2022.12-SP7-2/libraries/syn/dw_foundation.sldb'
+1
+elaborate -work WORK $TOP_MOD_NAME
+Loading db file '/usr/local/synopsys/syn/U-2022.12-SP7-2/libraries/syn/gtech.db'
+Loading db file '/usr/local/synopsys/syn/U-2022.12-SP7-2/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Warning:  ./conv.sv:19: signed to unsigned conversion occurs. (VER-318)
+
+Statistics for case statements in always block at line 98 in file
+	'./conv.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|           113            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine Conv line 98 in file
+		'./conv.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    mac_wait_reg     | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|      state_reg      | Flip-flop |   2   |  Y  | N  | N  | N  | N  | N  | N  |
+|        r_reg        | Flip-flop |   5   |  Y  | N  | N  | N  | N  | N  | N  |
+|        c_reg        | Flip-flop |   4   |  Y  | N  | N  | N  | N  | N  | N  |
+|        i_reg        | Flip-flop |   3   |  Y  | N  | N  | N  | N  | N  | N  |
+|        j_reg        | Flip-flop |   3   |  Y  | N  | N  | N  | N  | N  | N  |
+|    mem_wait_reg     | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (Conv)
+Elaborated 1 design.
+Current design is now 'Conv'.
+Information: Building the design 'input_mems' instantiated from design 'Conv' with
+	the parameters "INW=12,R=9,C=8,MAXK=5". (HDL-193)
+Warning:  ./input_mems.sv:66: signed to unsigned assignment occurs. (VER-318)
+Warning:  ./input_mems.sv:160: unsigned to signed assignment occurs. (VER-318)
+
+Statistics for case statements in always block at line 112 in file
+	'./input_mems.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|           122            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine input_mems_INW12_R9_C8_MAXK5 line 112 in file
+		'./input_mems.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     x0_done_reg     | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|      state_reg      | Flip-flop |   3   |  Y  | N  | N  | N  | N  | N  | N  |
+|      k_reg_reg      | Flip-flop |   3   |  Y  | N  | N  | N  | N  | N  | N  |
+|      b_reg_reg      | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+|    w_counter_reg    | Flip-flop |   5   |  Y  | N  | N  | N  | N  | N  | N  |
+|    x_counter_reg    | Flip-flop |   7   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (input_mems_INW12_R9_C8_MAXK5)
+Information: Building the design 'mac_pipe' instantiated from design 'Conv' with
+	the parameters "INW=12,OUTW=28". (HDL-193)
+
+Inferred memory devices in process
+	in routine mac_pipe_INW12_OUTW28 line 19 in file
+		'./mac_pipe.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    mult_reg_reg     | Flip-flop |  24   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine mac_pipe_INW12_OUTW28 line 26 in file
+		'./mac_pipe.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|  input_valid_d_reg  | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine mac_pipe_INW12_OUTW28 line 33 in file
+		'./mac_pipe.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       out_reg       | Flip-flop |  28   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (mac_pipe_INW12_OUTW28)
+Information: Building the design 'fifo_out' instantiated from design 'Conv' with
+	the parameters "OUTW=28,DEPTH=7". (HDL-193)
+Warning:  ./fifo_out.sv:44: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./fifo_out.sv:59: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./fifo_out.sv:74: signed to unsigned conversion occurs. (VER-318)
+
+Inferred memory devices in process
+	in routine fifo_out_OUTW28_DEPTH7 line 39 in file
+		'./fifo_out.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     wr_addr_reg     | Flip-flop |   3   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine fifo_out_OUTW28_DEPTH7 line 54 in file
+		'./fifo_out.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   rd_addr_reg_reg   | Flip-flop |   3   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine fifo_out_OUTW28_DEPTH7 line 93 in file
+		'./fifo_out.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    occupancy_reg    | Flip-flop |   4   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (fifo_out_OUTW28_DEPTH7)
+Information: Building the design 'memory' instantiated from design 'input_mems_INW12_R9_C8_MAXK5' with
+	the parameters "WIDTH=12,SIZE=@28206b3a32373320743a20693a2028206b3a31383220743a33353a227369676e6564617272617928302533312530256c6f67696329255938315a6e48262220693a20763a3520292028206b3a31383220743a33353a227369676e6564617272617928302533312530256c6f67696329255938315a6e48262220693a20763a35202920292000@". (HDL-193)
+
+Inferred memory devices in process
+	in routine memory_WIDTH12_SIZE25 line 18 in file
+		'./memory.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    data_out_reg     | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+|       mem_reg       | Flip-flop |  300  |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (memory_WIDTH12_SIZE25)
+Information: Building the design 'memory' instantiated from design 'input_mems_INW12_R9_C8_MAXK5' with
+	the parameters "WIDTH=12,SIZE=@28206b3a32373320743a20693a2028206b3a31383220743a33353a227369676e6564617272617928302533312530256c6f67696329255938315a6e48262220693a20763a3920292028206b3a31383220743a33353a227369676e6564617272617928302533312530256c6f67696329255938315a6e48262220693a20763a38202920292000@". (HDL-193)
+
+Inferred memory devices in process
+	in routine memory_WIDTH12_SIZE72 line 18 in file
+		'./memory.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    data_out_reg     | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+|       mem_reg       | Flip-flop |  864  |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (memory_WIDTH12_SIZE72)
+Information: Building the design 'memory_dual_port' instantiated from design 'fifo_out_OUTW28_DEPTH7' with
+	the parameters "WIDTH=28,SIZE=7". (HDL-193)
+
+Inferred memory devices in process
+	in routine memory_dual_port_WIDTH28_SIZE7 line 18 in file
+		'./memory_dual_port.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    data_out_reg     | Flip-flop |  28   |  Y  | N  | N  | N  | N  | N  | N  |
+|       mem_reg       | Flip-flop |  196  |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (memory_dual_port_WIDTH28_SIZE7)
+1
+###### CLOCKS AND PORTS #######
+set CLK_PORT [get_ports $CLK_NAME]
+{clk}
+set TMP1 [remove_from_collection [all_inputs] $CLK_PORT]
+{reset INPUT_TDATA[11] INPUT_TDATA[10] INPUT_TDATA[9] INPUT_TDATA[8] INPUT_TDATA[7] INPUT_TDATA[6] INPUT_TDATA[5] INPUT_TDATA[4] INPUT_TDATA[3] INPUT_TDATA[2] INPUT_TDATA[1] INPUT_TDATA[0] INPUT_TVALID INPUT_TUSER[3] INPUT_TUSER[2] INPUT_TUSER[1] INPUT_TUSER[0] OUTPUT_TREADY}
+set INPUTS [remove_from_collection $TMP1 $RST_NAME]
+{INPUT_TDATA[11] INPUT_TDATA[10] INPUT_TDATA[9] INPUT_TDATA[8] INPUT_TDATA[7] INPUT_TDATA[6] INPUT_TDATA[5] INPUT_TDATA[4] INPUT_TDATA[3] INPUT_TDATA[2] INPUT_TDATA[1] INPUT_TDATA[0] INPUT_TVALID INPUT_TUSER[3] INPUT_TUSER[2] INPUT_TUSER[1] INPUT_TUSER[0] OUTPUT_TREADY}
+create_clock -period $CLK_PERIOD $CLK_PORT
+1
+set_input_delay 0.08 -max -clock $CLK_NAME $INPUTS
+1
+set_output_delay 0.08 -max -clock $CLK_NAME [all_outputs]
+1
+###### OPTIMIZATION #######
+set_max_area 0 
+1
+###### RUN #####
+compile_ultra
+Information: Performing leakage power optimization. (PWR-850)
+CPU Load: 2%, Ram Free: 24 GB, Swap Free: 15 GB, Work Disk Free: 354 GB, Tmp Disk Free: 117 GB
+Alib files are up-to-date.
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | U-2022.12-DWBB_202212.5 |     *     |
+| Licensed DW Building Blocks        | U-2022.12-DWBB_202212.5 |     *     |
+============================================================================
+
+====================================================================================================
+| Flow Information                                                                                 |
+----------------------------------------------------------------------------------------------------
+| Flow         | Design Compiler WLM                                                               |
+| Command Line | compile_ultra                                                                     |
+====================================================================================================
+| Design Information                                      | Value                                  |
+====================================================================================================
+| Number of Scenarios                                     | 0                                      |
+| Leaf Cell Count                                         | 2924                                   |
+| Number of User Hierarchies                              | 6                                      |
+| Sequential Cell Count                                   | 1525                                   |
+| Macro Count                                             | 0                                      |
+| Number of Power Domains                                 | 0                                      |
+| Number of Path Groups                                   | 2                                      |
+| Number of VT Class                                      | 0                                      |
+| Number of Clocks                                        | 1                                      |
+| Number of Dont Touch Cells                              | 252                                    |
+| Number of Dont Touch Nets                               | 0                                      |
+| Number of Size Only Cells                               | 0                                      |
+| Design with UPF Data                                    | false                                  |
+====================================================================================================
+Information: Sequential output inversion is enabled.  SVF file must be used for formal verification. (OPT-1208)
+
+Information: There are 14 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+  Simplifying Design 'Conv'
+
+Loaded alib file './alib-52/NangateOpenCellLibrary_typical.db.alib'
+  Building model 'DW01_NAND2'
+Information: Ungrouping hierarchy memory before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy mac before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy fifo before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy memory/w_mem before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy memory/x_mem before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy fifo/mem before Pass 1 (OPT-776)
+Information: Ungrouping 6 of 7 hierarchies before Pass 1 (OPT-775)
+CPU Load: 2%, Ram Free: 24 GB, Swap Free: 15 GB, Work Disk Free: 354 GB, Tmp Disk Free: 117 GB
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'Conv'
+Information: Added key list 'DesignWare' to design 'Conv'. (DDB-72)
+Information: The finite state machine state_reg has been extracted. (FSM_EX-144)
+Design : Conv
+Filename : /home/home5/uyousaf/ese507work/part4/conv.sv
+Clock             : clk        
+Asynchronous Reset: Unspecified
+
+
+Current Encoding (length/style)     : 2 / NONE
+State Vector: { state_reg[1] state_reg[0] }
+
+
+FSM_COMPLETE : FALSE
+Re-Encoding style     : NONE
+
+
+State Encodings and Order: 
+
+IDLE       : 00
+READ       : 01
+WRITE      : 10
+DONE       : 11
+
+
+ Implement Synthetic for 'Conv'.
+Information: Command 'do_operand_isolation' is obsolete and is being ignored.  Please refer to the replacement command 'set power_enable_datapath_gating true' instead. (INFO-118)
+CPU Load: 3%, Ram Free: 24 GB, Swap Free: 15 GB, Work Disk Free: 354 GB, Tmp Disk Free: 117 GB
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+Information: The register 'fifo/occupancy_reg[3]' is a constant and will be removed. (OPT-1206)
+
+  Beginning Mapping Optimizations  (Ultra High effort)
+  -------------------------------
+  Mapping Optimization (Phase 1)
+Information: Command 'do_operand_isolation' is obsolete and is being ignored.  Please refer to the replacement command 'set power_enable_datapath_gating true' instead. (INFO-118)
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:15   15093.9      0.16     165.6      92.2                           375538.9062
+    0:00:15   15076.1      0.35     191.8     117.6                           375081.7812
+
+  Beginning Constant Register Removal
+  -----------------------------------
+    0:00:16   15193.4      0.38     199.6     117.6                           381282.5625
+    0:00:16   15189.1      0.38     203.6     117.6                           381169.4688
+
+  Beginning Global Optimizations
+  ------------------------------
+  Numerical Synthesis (Phase 1)
+  Numerical Synthesis (Phase 2)
+  Global Optimization (Phase 1)
+  Global Optimization (Phase 2)
+  Global Optimization (Phase 3)
+  Global Optimization (Phase 4)
+  Global Optimization (Phase 5)
+  Global Optimization (Phase 6)
+  Global Optimization (Phase 7)
+  Global Optimization (Phase 8)
+  Global Optimization (Phase 9)
+  Global Optimization (Phase 10)
+  Global Optimization (Phase 11)
+  Global Optimization (Phase 12)
+  Global Optimization (Phase 13)
+  Global Optimization (Phase 14)
+  Global Optimization (Phase 15)
+  Global Optimization (Phase 16)
+  Global Optimization (Phase 17)
+  Global Optimization (Phase 18)
+  Global Optimization (Phase 19)
+  Global Optimization (Phase 20)
+  Global Optimization (Phase 21)
+  Global Optimization (Phase 22)
+  Global Optimization (Phase 23)
+  Global Optimization (Phase 24)
+  Global Optimization (Phase 25)
+  Global Optimization (Phase 26)
+  Global Optimization (Phase 27)
+  Global Optimization (Phase 28)
+  Global Optimization (Phase 29)
+  Global Optimization (Phase 30)
+  Global Optimization (Phase 31)
+
+  Beginning Isolate Ports
+  -----------------------
+
+  Beginning Delay Optimization
+  ----------------------------
+    0:00:17   12705.8      0.19     100.6     171.8                           261269.8125
+    0:00:19   12864.3      0.06      20.1     127.2                           267023.5938
+    0:00:19   12864.3      0.06      20.1     127.2                           267023.5938
+    0:00:20   12862.7      0.06      15.6     127.2                           270853.0000
+    0:00:20   12860.6      0.06      15.6     127.2                           270799.9062
+    0:00:20   12859.8      0.06      15.8     127.2                           270782.5312
+
+  Beginning WLM Backend Optimization
+  --------------------------------------
+    0:00:21   12754.2      0.06      14.8     125.4                           267333.1250
+    0:00:21   12755.0      0.06      13.5     119.1                           267377.3125
+    0:00:21   12755.0      0.06      13.5     119.1                           267377.3125
+    0:00:21   12752.8      0.06      13.7     115.3                           267445.9688
+    0:00:21   12752.8      0.06      13.7     115.3                           267445.9688
+    0:00:21   12762.4      0.06      13.7     115.3                           267779.8438
+    0:00:21   12762.4      0.06      13.7     115.3                           267779.8438
+    0:00:21   12762.4      0.06      13.7     115.3                           267779.8438
+    0:00:21   12762.4      0.06      13.7     115.3                           267779.8438
+    0:00:21   12762.4      0.06      13.7     115.3                           267779.8438
+    0:00:21   12762.4      0.06      13.7     115.3                           267779.8438
+    0:00:22   12763.5      0.06      13.7     115.3                           267813.8750
+    0:00:22   12763.5      0.06      13.7     115.3                           267813.8750
+    0:00:22   12763.5      0.06      13.7     115.3                           267813.8750
+    0:00:22   12763.5      0.06      13.7     115.3                           267813.8750
+    0:00:22   12763.5      0.06      13.7     115.3                           267813.8750
+    0:00:22   12763.5      0.06      13.7     115.3                           267813.8750
+    0:00:22   12763.5      0.06      13.7     115.3                           267813.8750
+    0:00:22   12763.5      0.06      13.7     115.3                           267813.8750
+    0:00:23   12763.5      0.06      13.7     115.3                           267813.8750
+    0:00:23   12763.5      0.06      13.7     115.3                           267813.8750
+    0:00:23   12763.5      0.06      13.7     115.3                           267813.8750
+
+
+  Beginning Design Rule Fixing  (max_transition)  (max_capacitance)
+  ----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:23   12763.5      0.06      13.7     115.3                           267813.8750
+  Global Optimization (Phase 32)
+  Global Optimization (Phase 33)
+  Global Optimization (Phase 34)
+    0:00:23   12831.6      0.02       1.2       0.0 mac/mult_reg_reg[22]/D    269863.8750
+    0:00:23   12836.4      0.02       1.1       0.0                           269999.8125
+    0:00:25   12892.5      0.01       0.4       1.9                           271956.3438
+
+
+  Beginning Leakage Power Optimization  (max_leakage_power 0)
+  ------------------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:25   12892.5      0.01       0.4       1.9                           271956.3438
+    0:00:25   12910.0      0.00       0.0       0.0                           272488.7812
+    0:00:25   12910.0      0.00       0.0       0.0                           272488.7812
+    0:00:25   12910.0      0.00       0.0       0.0                           272488.7812
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:25   12887.7      0.00       0.0       0.0                           270921.7500
+    0:00:26   12770.9      0.01       0.1       0.0                           265995.6562
+    0:00:26   12769.6      0.01       0.1       0.0                           265968.2500
+    0:00:26   12769.6      0.01       0.1       0.0                           265968.2500
+    0:00:26   12769.6      0.01       0.1       0.0                           266009.1250
+    0:00:26   12699.6      0.01       0.1       0.0                           263472.9062
+    0:00:26   12705.5      0.00       0.0       0.0                           263814.8750
+    0:00:26   12705.5      0.00       0.0       0.0                           263814.8750
+    0:00:26   12705.5      0.00       0.0       0.0                           263814.8750
+    0:00:26   12705.5      0.00       0.0       0.0                           263814.8750
+    0:00:26   12705.5      0.00       0.0       0.0                           263814.8750
+    0:00:26   12606.8      0.00       0.0       0.0                           257195.2969
+CPU Load: 3%, Ram Free: 24 GB, Swap Free: 15 GB, Work Disk Free: 354 GB, Tmp Disk Free: 117 GB
+Loading db file '/home/home4/pmilder/ese507/synthesis/lib/NangateOpenCellLibrary_typical.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Warning: Design 'Conv' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+     Net 'clk': 1524 load(s), 1 driver(s)
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+CPU Load: 3%, Ram Free: 24 GB, Swap Free: 15 GB, Work Disk Free: 354 GB, Tmp Disk Free: 117 GB
+Information: Total number of MV cells in the design.
+----------------------------------------------------------------------------------------------------
+ MV Cells                                           Total Number                                   
+----------------------------------------------------------------------------------------------------
+ Level Shifter:                                     0                                             
+ Enable Level Shifter:                              0                                             
+ Isolation Cell:                                    0                                             
+ Retention Cell:                                    0                                             
+ Retention Clamp Cell:                              0                                             
+ Switch Cell:                                       0                                             
+ Always-On Cell:                                    0                                             
+ Repeater Cell:                                     0                                             
+
+----------------------------------------------------------------------------------------------------
+Unmapped MV Cells 
+----------------------------------------------------------------------------------------------------
+0 Isolation Cells are unmapped 
+0 Retention Clamp Cells are unmapped 
+----------------------------------------------------------------------------------------------------
+1
+report_area
+ 
+****************************************
+Report : area
+Design : Conv
+Version: U-2022.12-SP7-2
+Date   : Sat Dec  6 00:58:39 2025
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'Conv' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/home4/pmilder/ese507/synthesis/lib/NangateOpenCellLibrary_typical.db)
+
+Number of ports:                           50
+Number of nets:                          7131
+Number of cells:                         6965
+Number of combinational cells:           5437
+Number of sequential cells:              1524
+Number of macros/black boxes:               0
+Number of buf/inv:                       1558
+Number of references:                      47
+
+Combinational area:               5708.094082
+Buf/Inv area:                      848.540007
+Noncombinational area:            6898.709751
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                 12606.803833
+Total area:                 undefined
+1
+report_power
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : Conv
+Version: U-2022.12-SP7-2
+Date   : Sat Dec  6 00:58:39 2025
+****************************************
+
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/home4/pmilder/ese507/synthesis/lib/NangateOpenCellLibrary_typical.db)
+
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+Conv                   5K_hvratio_1_1    NangateOpenCellLibrary
+
+
+Global Operating Voltage = 1.1  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  =   8.2792 mW   (98%)
+  Net Switching Power  = 173.8521 uW    (2%)
+                         ---------
+Total Dynamic Power    =   8.4531 mW  (100%)
+
+Cell Leakage Power     = 231.7775 uW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network  8.1089e+03            0.0000            0.0000        8.1089e+03  (  93.37%)  i
+register          42.8496           18.3716        1.1803e+05          179.2608  (   2.06%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational    127.4445          155.4809        1.1374e+05          396.6673  (   4.57%)
+--------------------------------------------------------------------------------------------------
+Total          8.2792e+03 uW       173.8525 uW     2.3178e+05 nW     8.6848e+03 uW
+1
+report_timing
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : Conv
+Version: U-2022.12-SP7-2
+Date   : Sat Dec  6 00:58:39 2025
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: memory/x_mem/data_out_reg[7]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: mac/mult_reg_reg[22]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Conv               5K_hvratio_1_1        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  memory/x_mem/data_out_reg[7]/CK (DFFRS_X2)              0.00 #     0.00 r
+  memory/x_mem/data_out_reg[7]/Q (DFFRS_X2)               0.10       0.10 r
+  U4963/ZN (XNOR2_X1)                                     0.07       0.17 r
+  U4951/ZN (INV_X1)                                       0.05       0.22 f
+  U6638/ZN (OAI22_X1)                                     0.08       0.30 r
+  U6654/S (FA_X1)                                         0.13       0.43 f
+  U6643/S (FA_X1)                                         0.14       0.57 r
+  U6658/S (FA_X1)                                         0.12       0.69 f
+  U4947/ZN (NOR2_X1)                                      0.04       0.73 r
+  U6678/ZN (OAI21_X1)                                     0.03       0.76 f
+  U6681/ZN (AOI21_X1)                                     0.04       0.80 r
+  U6682/ZN (OAI21_X1)                                     0.04       0.84 f
+  U6740/ZN (AOI21_X1)                                     0.06       0.90 r
+  U4824/ZN (OAI21_X1)                                     0.04       0.94 f
+  U4917/Z (XOR2_X1)                                       0.07       1.01 f
+  U6745/ZN (AND2_X1)                                      0.04       1.05 f
+  mac/mult_reg_reg[22]/D (DFF_X1)                         0.01       1.06 f
+  data arrival time                                                  1.06
+
+  clock clk (rise edge)                                   1.10       1.10
+  clock network delay (ideal)                             0.00       1.10
+  mac/mult_reg_reg[22]/CK (DFF_X1)                        0.00       1.10 r
+  library setup time                                     -0.04       1.06
+  data required time                                                 1.06
+  --------------------------------------------------------------------------
+  data required time                                                 1.06
+  data arrival time                                                 -1.06
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1
+report_timing -loops
+ 
+****************************************
+Report : timing
+        -loops
+        -max_paths 1
+Design : Conv
+Version: U-2022.12-SP7-2
+Date   : Sat Dec  6 00:58:39 2025
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+No loops.
+
+1
+date
+Sat Dec  6 00:58:39 2025
+# write -f verilog $TOP_MOD_NAME -output gates.v -hierarchy
+quit
+
+Memory usage for this session 175 Mbytes.
+Memory usage for this session including child processes 207 Mbytes.
+CPU usage for this session 28 seconds ( 0.01 hours ).
+Elapsed time for this session 31 seconds ( 0.01 hours ).
+
+Thank you...
